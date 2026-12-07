@@ -3,7 +3,13 @@ id: example
 title: Example app
 ---
 
-This application shows basic capabilities of the HassModel API of NetDaemon. It has a single file `ExampleApp.cs` that contains the app logic. This example uses the code generation capability of HassModel [explained here](user/hass_model/hass_model_codegen.md).
+This application shows basic capabilities of the HassModel API of NetDaemon. It has a single file `ExampleApp.cs` that contains the app logic. 
+
+:::tip[Getting compiler issues?]
+
+This example uses the code generation capability of HassModel [explained here](user/hass_model/hass_model_codegen.md).
+
+:::
 
 ## ExampleApp.cs
 
@@ -92,11 +98,24 @@ If you want to create entities from NetDaemon, set their state attributes, then 
 
 Please check out the apps being developed for NetDaemon. Since documentation is still lacking behind it would be best to look at real code 😊
 
-| User                                                                                                    | Description                                           |
-| ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| [@helto4real](https://github.com/helto4real/NetDaemon3Automations)                                      | Tomas NetDaemon apps running in production (V4)          |
-| [@FrankBakkerNl](https://github.com/FrankBakkerNl/NetDaemonExample)                                     | HassModel examples by Frank the author of HassModel API |
-| [@Kennetjuh](https://github.com/kennetjuh/NetDeamonImpl)                                                | Kennetjuh's NetDaemon implementation (V3) |
-| [@vinnie1234](https://github.com/vinnie1234/HomeAutomation-NetDaemon)                                   | Vincent's NetDaemon implementation (V4) |
-| [@leosperry](https://github.com/leosperry/NetDeamonImpl)                                                | Leonard's NetDaemon implementation (V3) |
-| [@pockybum522](https://github.com/PockyBum522/netdaemon-home-assistant-apps)                            | David's NetDaemon apps as used Daily (V4) |
+| User | Description | Version |
+| --- | --- | --- |
+| [@helto4real](https://github.com/helto4real/NetDaemon3Automations)            | Tomas NetDaemon apps running in production | 4 |
+| [@FrankBakkerNl](https://github.com/FrankBakkerNl/NetDaemonExample)           | HassModel examples by Frank the author of HassModel API |
+| [@Kennetjuh](https://github.com/kennetjuh/NetDeamonImpl)                      | Kennetjuh's NetDaemon implementation | 5 |
+| [@vinnie1234](https://github.com/vinnie1234/HomeAutomation-NetDaemon)         | Vincent's NetDaemon implementation | 6 |
+| [@leosperry](https://github.com/leosperry/NetDeamonImpl)                      | Leonard's NetDaemon implementation | 3 |
+| [@pockybum522](https://github.com/PockyBum522/netdaemon-home-assistant-apps)  | David's NetDaemon apps as used Daily | 4 |
+| [@philippch](https://github.com/PhilippCh/HomeAutomations)                    | Philipp's apartment automated by NetDaemon | 4 |
+| [@DevJasperNL](https://github.com/DevJasperNL/CodeCasa)                       | Jasper's Code Casa 🏡<br />This repository explores creative and powerful ways to use a rich programming language like C# for home automation. From custom logic to seamless integrations, you'll find practical examples and unique ideas to elevate your smart home setup including:<ul><li>Using Blazor to create a custom Home Assistant frontend</li><li>Using pipelines to seperate responsibilities</li></ul> | 5 |
+
+> **Do you have a NetDaemon project you'd like to share? We'd love to see it! Feel free to contribute by adding your project. Learn how here: https://github.com/net-daemon/docs**
+
+## Third party libraries
+
+The following libraries work well together with NetDaemon.
+
+| GitHub and NuGet | Description | Contributor(s) |
+| --- | --- | --- |
+| [NetDaemon.Extensions.Observables](https://github.com/DevJasperNL/CodeCasa.Libraries/tree/main/src/NetDaemon.Extensions.Observables) ([NuGet](https://www.nuget.org/packages/DevJasper.NetDaemon.Extensions.Observables/)) | Collection of extension methods meant to enhance NetDaemon entities with stateful and boolean observables allowing for a more intuitive and robust coding experience. | [@DevJasperNL](https://github.com/DevJasperNL)
+| [Automation Pipelines](https://github.com/DevJasperNL/CodeCasa.Libraries/tree/main/src/AutomationPipelines) ([NuGet](https://www.nuget.org/packages/AutomationPipelines/)) | Composable, reactive, and layered logic pipelines for C# automation. | [@DevJasperNL](https://github.com/DevJasperNL)

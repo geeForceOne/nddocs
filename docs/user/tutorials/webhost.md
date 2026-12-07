@@ -5,7 +5,7 @@ title: Add webserver to NetDaemon
 
 ## Goal
 
-This guide shows how to tweak the original [NetDaemon template](user\started\development.md#2-get-the-project-template) in order to spin up a Kestrel webserver that hosts
+This guide shows how to tweak the original NetDaemon template in order to spin up a Kestrel webserver that hosts
 - a minimal API
 - a Web API controller
 - Blazor server pages (which can even be embedded in lovelace - at least locally.)
@@ -136,7 +136,7 @@ how easy it is to inject the ND services and use the generated HA classes.
 ```
 
 Now let's deploy the whole thing. 
-While it is perfectly fine to copy the binaries to `/config/netdaemon4` for a _normal_ NetDaemon project, it will fail for Blazor.
+While it is perfectly fine to copy the binaries to `/config/netdaemon7` for a _normal_ NetDaemon project, it will fail for Blazor.
 We need to Publish the WebSite in order to build the web artifacts in `wwwroot`.
 
 ![](/img/docs/tutorials/webhost_2_publish.png)

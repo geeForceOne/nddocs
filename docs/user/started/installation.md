@@ -3,87 +3,99 @@ id: installation
 title: Install NetDaemon runtime
 ---
 
-There are several ways to deploy your apps:
 
-- Using a Home Assistant add-on
-- In the NetDaemon Docker container
-- Or using the template as base to deploy your own setup
+You can deploy your NetDaemon apps in several ways:
 
-## Deploy as Home Assistant add-on
+- Using the NetDaemon Home Assistant add-on
+- Using the NetDaemon Docker container
+- Custom deployment (will not be covered here)
 
-Once added to Home Assistant, select one of the V3 versions. If you feel you always want the latest and greatest changes you can choose the dev build but be prepare that things can break!
+The examples below use NetDaemon V7 on .NET 11. For existing projects, follow
+the [V7 migration guide](upgrade_to_v7.md) before deploying.
 
-1. Make a folder structure under your Home Assistant configuration directory to use for NetDaemon apps. `/config/netdaemon4`  
-2. Add the `https://github.com/net-daemon/homeassistant-addon` in `Add new repository URL` to the add-on store.
+## Deploying NetDaemon using the Home Assistant add-on
 
-    ![](/img/docs/started/newrepo.png)
+The V7 add-on supports `aarch64` and `amd64`.
 
-3. Add the NetDaemon add-on.
+1. In the Home Assistant add-on store, add the NetDaemon repository at
+   `https://github.com/net-daemon/homeassistant-addon` if it is not already listed.
+2. Select **NetDaemon V7 (.NET 11)** and choose **Install**.
+3. Create `/config/netdaemon7` on your Home Assistant host to store your apps.
 
-_todo: add new image_
-    ![](/img/docs/started/daemon3.png)
+### Publish and copy compiled NetDaemon apps
 
-4. Deploy your apps and `.yaml` files in the folder `/config/netdaemon4`.
+Build your project with the .NET 11 SDK and use NetDaemon NuGet packages that
+match the add-on version. Publish the project with:
 
-### Deploy compiled assemblies and configurations
+```bash
+dotnet publish -c Release -o [outputdir]
+```
 
-Copy your published files from `dotnet publish -c Release -o [outputdir]` to `/config/netdaemon4`. All the binaries and configuration should be copied.
+Copy all files and folders **within** the `[outputdir]`
+to `/config/netdaemon7` on your Home Assistant host.
 
-See also tutorial [Publish NetDeamon apps with Powershell](user/tutorials/publish_script.md).
+To automate this step, see
+[Publish NetDaemon apps with PowerShell](../tutorials/publish_script.md).
 
-In the add-on config, specify the `app_assembly` setting to point to the assembly relative to your `/config/netdaemon4` folder. This assembly should be the entry assembly (dll) from your project template. You can also add a path to the configuration folder separately. This is an example of how the configuration should appear using the default template:
+### Configure the NetDaemon add-on
 
-![](/img/docs/started/daemon_addon_config.png)
+In the add-on's **Configuration** tab:
 
-The name of the assembly may be different.
+- **App configuration folder** defaults to `/config/netdaemon7`. Change it if
+  you deployed your apps to a different folder.
+- **Application assembly** is the path to your app's entry DLL relative to that
+  folder, for example `NetDaemonApps.dll`. Leave it empty for
+  [source deployment](development_source_deploy.md).
 
-:::note
+Save the configuration and start the add-on.
 
-To use Visual Studio's publish feature first install & configure the [Samba share Home Assistant addon](https://github.com/home-assistant/addons/blob/52bafd68185080e9b1a1d6b6c501ab96705d73f9/samba/DOCS.md), then configure your VS publish options:
+## Deploy using Docker and the official NetDaemon image
 
-![](/img/docs/started/vs_publish_config.jpg)
+If you're using Home Assistant Core without add-on support,
+deploying NetDaemon in a Docker container is a convenient alternative.
 
-Now you can publish to quickly deploy files, and restart NetDaemon to run them.
-
+:::info
+Note: Always use a specific version tag instead of latest
+to avoid potential breaking changes.
+[Find the version of the latest stable version here](https://github.com/net-daemon/netdaemon/releases)
 :::
-
-### Deploy source files and configurations
-
-Copy the `.cs` and `.yaml` files to `/config/netdaemon4` folder from the `apps` folder using the template project and start/restart the NetDaemon add-on.
-
-## Install as a Docker container
-
-If you are using Home Assistant Core and do not have the possibility to run add-ons, using the Docker container is a convenient way to run NetDaemon apps.
-
-**Always use specific versioning tags of Docker containers (not latest or dev) cause these are constantly getting new versions and things could break** [You can always find the latest stable version here](https://github.com/net-daemon/netdaemon/releases)
 
 ### Example Docker run configuration
 
+Replace `YOUR_V7_RELEASE_VERSION` with the stable V7 release version that matches
+your NetDaemon NuGet packages.
+
 ```bash
+NETDAEMON_VERSION=YOUR_V7_RELEASE_VERSION
 docker run -d \
-  --name netdaemon4 \
+  --name netdaemon7 \
   --restart=always \
   -e HomeAssistant__Host=192.168.1.4 \
-  -e HomeAssistant__Token=XXXXX \
+  -e HomeAssistant__Token="eyJhbGciOiJIUz..." \
   -e NetDaemon__ApplicationAssembly=NetDaemonApps.dll \
   -e Logging__LogLevel__Default=Information \
   -e TZ=Europe/Stockholm \
   -v ~/netdaemon_config:/data \
-  netdaemon/netdaemon4
+  netdaemon/netdaemon7:"$NETDAEMON_VERSION"
 ```
 
-### Example using docker-compose.yaml for
+### Example using docker-compose.yaml
+
+Create a `.env` file next to your Compose file, replacing the placeholder with
+the stable V7 release version:
+
+```text title=".env"
+NETDAEMON_VERSION=YOUR_V7_RELEASE_VERSION
+```
 
 ```yaml
-version: '3.7'
 services:
   netdaemon:
-    image: netdaemon/netdaemon4                 # use netdaemon/netdaemon4:ver 
-                                                # for specific version
-    container_name: netdaemon4
+    image: netdaemon/netdaemon7:${NETDAEMON_VERSION}
+    container_name: netdaemon7
     restart: always
     environment:
-      - HomeAssistant__Host=your_ip_or_hostname
+      - HomeAssistant__Host=your_ip_or_hostname # use host.docker.internal if HA in container (see section below)
       - HomeAssistant__Token=your_token
       - NetDaemon__ApplicationAssembly=NetDaemonApps.dll
       - Logging__LogLevel__Default=Information  # use Information/Debug/Trace/Warning/Error
@@ -91,7 +103,12 @@ services:
     volumes:
       - /config/netdaemon:/data                 # replace /config/netdaemon 
                                                 # to your local folder
+    # extra_hosts:                              # Enable if HA in 
+    #     - "host.docker.internal:host-gateway" # container
 ```
+
+The same images are also available as `ghcr.io/net-daemon/netdaemon7` with
+matching version tags. V7 supports `linux/amd64` and `linux/arm64`.
 
 ### Environment variables
 
@@ -104,7 +121,7 @@ The Docker container needs these environment variables to run properly.
 | `HomeAssistant__Ssl`                       | Set to True if SSL is used to access Home Assistant.                                                                                                               |
 | `HomeAssistant__Token`                       | A Long Lived Access Token(LLAT) that NetDaemon can use for the communication with Home Assistant.                                                                        |
 | `HomeAssistant__InsecureBypassCertificateErrors`                       | Ignores certificate errors. Please use at own risk.                                                                        |
-| `NetDaemon__ApplicationAssembly`            | Use this for the `Deploy compiled assemblies` option. Set to `{your_assembly}.dll`. For source deployment you should not set this setting! |
+| `NetDaemon__ApplicationAssembly`            | DLL name for compiled deployments (omit for source deployments) `dllname.dll` |
 | `Logging__LogLevel__Default`                | Defaults to Information, values are (Trace, Debug, Information, Warning, Error)                                                                                         |
 | `TZ`                                        | You will need to set container time zone to make the scheduler work properly                                                                                            |
 | `NetDaemon__ApplicationConfigurationFolder` | If you want to select another folder for your YAML configurations. Standard is `/data`                                                                                  |
@@ -113,11 +130,25 @@ The Docker container needs these environment variables to run properly.
 
 | Vol   | Description                                                                                                                                                                    |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| /data | The volume of the NetDaemon folder should be mapped to `/data` [See how to setup the correct folder here](installation.md#folder-structure-and-where-to-map-the-docker-volume) |
+| /data | The volume of the NetDaemon folder should be mapped to `/data` |
 
-### Folder structure and where to map the Docker volume
+### Connecting to the Home Assistant container
 
-The `~/netdaemon_config` needs to point to a local folder. See image below where the local folder is named `netdaemon4` and should be mapped as volume to the `/data`!
-You can use any folder name you like to use.
+If you are trying trying to connecto to Home Assistant from the
+NetDaemon container, `localhost` will not resolve to the actual host
+machines loop-back ip, but rather the NetDaemons container's internal
+loopback ip.
 
-![](/img/docs/installation/folderstructure_v3.png)
+If Home Assistant is running either directly on the host or in a container using
+`network_mode: host` you will have to configure your NetDaemon container to
+resolve the actual ip. This can be achieved by setting the `HomeAssistant__Host`
+environment variable to `host.docker.internal`
+(and if on Linux, adding the field [extra_hosts](https://docs.docker.com/reference/compose-file/build/#extra_hosts)
+with the value `host.docker.internal:host-gateway`)
+For more info, see this post on [Stack Overflow](https://stackoverflow.com/questions/24319662/from-inside-of-a-docker-container-how-do-i-connect-to-the-localhost-of-the-mach).
+
+If Home Assistant is not using host mode networking, then the previous method should
+work, but you can also set the `HomeAssistant__Host` variable to the name of the
+HA container instead, without adding the `extra_hosts` field.
+Note, that the LLAT for the user must **not** have the setting
+"Local access only" in Home Assistant.

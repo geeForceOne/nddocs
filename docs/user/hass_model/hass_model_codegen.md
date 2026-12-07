@@ -5,6 +5,10 @@ title: Using the Code generator
 
 NetDaemon has a generator that creates code based on the entities and services in Home Assistant. This makes it possible to navigate all entities and services using intellisense.
 
+V7 requires .NET 11. Use the code generator version matching your NetDaemon
+NuGet packages. See the [V7 migration guide](../started/upgrade_to_v7.md#prepare-your-apps)
+when upgrading an existing project.
+
 ## Use as local tool
 
 If you are using the template project you can install the code generator as a local tool. The advantage is that you will have a update script that keeps your tool version and NetDaemon versions in sync. If you encounter an error adding the local tool, please make a fresh project template using the latest version of the cli tool and move your apps to that version. You do not have to install the tool in this case.
@@ -44,6 +48,12 @@ dotnet tool update -g NetDaemon.HassModel.CodeGen
 ```
 
 **Make sure the version of the codegen tool and your nuget packages `NetDaemon.*` have the same version.**
+
+You can check the installed version of the codegen tool with:
+
+```cmd
+dotnet tool list -g
+```
 
 When the tool is run from the folder of your NetDaemon project that contains an `appsettings.json` or `appsettings.development.json` file it will automatically use the connection settings from that config file to connect to Home Assistant. It will output a single file `HomeAssistantGenerated.cs` that contains all the generated code.
 

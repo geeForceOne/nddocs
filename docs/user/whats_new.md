@@ -1,32 +1,35 @@
 ---
-id: whats_new_v4 
-title: What's new in V4 
+id: whats_new_v5
+title: What's new in V7
 ---
-## Version 4 of NetDaemon
 
-We are exited to introduce you to version 4 of NetDaemon! There should be a pretty easy [upgrade path for version 3 users](user/app_model/moving_from_v3.md)
+## Version 7 of NetDaemon
 
-### .NET 8 and C# 12
+NetDaemon V7 upgrades the runtime from .NET 10 to .NET 11 and updates its NuGet
+dependencies. Applications target `net11.0` and use C# 14.
 
-NetDaemon always have been releasing new version following the Microsoft release schedule
-of .NET to let our users to use the latest innovations and speed of modern .NET.
+V7 uses dedicated Docker images (`netdaemon/netdaemon7`) and a separate
+**NetDaemon V7 (.NET 11)** Home Assistant add-on. The default add-on application
+folder is `/config/netdaemon7`. Both deployment options support 64-bit x86 and ARM
+(`amd64` and `aarch64` in Home Assistant).
 
-### Nuget packages
+### Upgrading from V6
 
-We have removed the `JoySoftware` from the nuget identity and all package now starting with `NetDaemon`. There are no company behind NetDaemon and the naming could lead to that conclusion.
+Install the .NET 11 SDK, retarget your projects to `net11.0`, update all NetDaemon
+packages and the code generator to the same stable V7 release, then rebuild and
+publish your apps. Check third-party extensions for compatibility.
 
-We also moved the source deploy features to it's own nuget package. This will make the size of app builds a lot smaller for users that uses the recommended compiled deploy option.
+Follow the [V7 migration guide](started/upgrade_to_v7.md) for the complete steps.
+V6 installations use a separate image and add-on, so their apps and configuration
+can be kept separately during migration.
 
-:::info
+If you still use V3, see the
+[V3 migration guide](app_model/moving_from_v3.md) for the package and namespace
+changes that also apply.
 
-If you are using the source only deploy model you will now have to include the `NetDaemon.AppModel.SourceDeployedApps` nuget package in your C# project. 
+### Source deployment
 
-:::
-
-### Removal of deprecated V2 references
-
-:::warning
-
-All references to old deprecated and unsupported version 2 of the runtime are removed from documentation and add-ons. Users that still use deprecated and unsupported software will have to fork NetDaemon repos from earlier commits.
-
-:::
+Source deployment continues to support `.cs` and configuration files. Keep
+`NetDaemon.AppModel.SourceDeployedApps` in your development project if you use
+this model. Deploy only your app source and configuration; `.csproj` deployment
+and custom NuGet packages are not supported by source deployment.

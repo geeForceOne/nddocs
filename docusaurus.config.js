@@ -1,13 +1,31 @@
 module.exports = {
   title: 'NetDaemon',
-  tagline: 'Application platform written in c# for Home Assistant',
+  tagline: 'C# Automation platform for Home Assistant',
   url: 'https://netdaemon.xyz',
   baseUrl: '',
   favicon: 'img/favicon.png',
-  organizationName: 'facebook', // Usually your GitHub org/user name.
-  projectName: 'docusaurus', // Usually your repo name.
+  organizationName: 'net-daemon', // Usually your GitHub org/user name.
+  projectName: 'docs', // Usually your repo name.
   trailingSlash: true,
+  markdown: {
+    mermaid: true,
+  },
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en'],
+    localeConfigs: {
+      en: {
+        htmlLang: 'en-US',
+      },
+    },
+  },
+  themes: ['@docusaurus/theme-mermaid'],
   themeConfig: {
+    colorMode: {
+      defaultMode: 'dark',
+      disableSwitch: false,
+      respectPrefersColorScheme: false,
+    },
     algolia: {
       // The application ID provided by Algolia
       appId: 'BD12ZZ1ACW',
@@ -54,16 +72,22 @@ module.exports = {
         position: 'left',
       },
       {
-        to: 'docs/developer',
-        activeBasePath: 'docs',
+        to: '/docs/developer',
+        activeBasePath: 'docs/developer',
         label: 'Developer',
         position: 'left',
       },
       // { to: 'blog', label: 'Blog', position: 'left' },
       {
-        href: 'https://github.com/net-daemon/docs',
+        href: 'https://github.com/net-daemon/netdaemon',
         label: 'GitHub',
         position: 'right',
+      },
+      {
+        to: '/docs/user/started/get_started/',
+        label: 'Get Started',
+        position: 'right',
+        className: 'navbar-get-started',
       },
     ],
   },
@@ -75,7 +99,7 @@ module.exports = {
         items: [
           {
             label: 'Getting started',
-            to: 'docs/get_started',
+            to: '/docs/user/started/get_started',
           },
           // {
           //   label: 'Second Doc',

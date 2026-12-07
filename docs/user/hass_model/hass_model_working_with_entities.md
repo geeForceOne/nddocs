@@ -11,11 +11,13 @@ The `Entity` class provides access to the entity's current state, attributes, an
 
 ## Accessing Entities
 
-The basic way to create an instance of an `Entity` is by calling its constructor:
+The basic way to create an instance of an `Entity` is by by using the `Entity()` method on `IHaContext`:
 
 ```csharp
-var atticLight = new Entity(haContext, "light.attic");
+var atticLight = haContext.Entity("light.attic");
 ```
+
+The `Entity` class also has a public constructor that takes a `IHaContext` and the entityId. Using the `Entity()` method on `IHaContext` however, will create an instance of a specific generated Entity Type based on the provided entityId if available.
 
 :::note
 
@@ -23,11 +25,6 @@ This does not create a new entity in Home Assistant. It creates an instance of t
 
 :::
 
- An alternative way to do this is by using the `Entity` extension method on your `IHaContext`:
-
-```csharp
-var atticLight = haContext.Entity("light.attic");
-```
 
 When using the code generator all discovered entities in your Home Assistant will be generated as strongly typed properties that can be accessed like this:
 
@@ -138,6 +135,12 @@ To get all changes including attributes, use `StateAllChanges` instead of `State
 
 :::
 
+:::tip
+
+To get the initial state of an entity upon subscribing, use `StateAllChangesWithCurrent` or `StateChangesWithCurrent`.
+
+:::
+
 If the old state is relevant then the filter could be modified like this:
 
 ```csharp
@@ -241,3 +244,17 @@ Home Assistant service calls do not provide return values, they only change stat
 It is usually the job of integrations to handle errors, retry attempts, and set the `available` property of entities. This is a part of their [Integration Quality Scale](https://developers.home-assistant.io/docs/integration_quality_scale_index/) score.
 
 :::
+
+## Subscribing safely
+
+NetDaemon is built on top of the Reactive extensions library, which is a powerful tool for handling asynchronous events. 
+
+One of the perks using Reactive extensions are that unhandled exceptions will prohibit further subscriptions. This is handled by NetDaemon
+by providing a extension method `SubscribeSafe` that will catch any exceptions and log them to the log as default behavior. You can also provide a custom handler for the exceptio
+
+```csharp
+myEntities.BinarySensor.MyMotionSensor
+    .StateChanges()
+    .SubscribeSafe(s => myEntities.Light.Attic.TurnOn());
+```
+

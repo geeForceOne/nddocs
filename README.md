@@ -1,5 +1,7 @@
 # NetDaemon documentation
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/0a7cbd16-7d93-4908-b754-32cd8c66e9a5/deploy-status)](https://app.netlify.com/sites/netdaemon/deploys)
+
 This documentation site for NetDaemon is build using [Docusaurus 2](https://v2.docusaurus.io/), a modern static website generator.
 
 The documentation site for NetDaemon is hosted on [netlify](https://www.netlify.com/)
@@ -22,7 +24,7 @@ Connect to the console within the container. If you are using VS Code then just 
 
 If you're not using VS Code then find the container within Docker and start a command shell within it.
 
-In either case, make sure you are sitting in the `/workspaces/netdaemon-docs` folder and then run `yarn start` - it should look like this:
+In either case, make sure you are sitting in the `/workspaces/docs` folder and then run `yarn start` - it should look like this:
 
 ```bash
 root ➜ /workspaces/netdaemon-docs (readme-containers ✗) $ yarn start
@@ -35,7 +37,7 @@ Warn: `blogDir` doesn't exist: "/workspaces/netdaemon-docs/blog".
 ✔ Client
   Compiled successfully in 23.06s
 
-client (webpack 5.74.0) compiled successfully
+client (webpack 5.96.1) compiled successfully
 ```
 
 _Note that yarn can take a long time to start, during which time it appears to be doing nothing - have patience!_
